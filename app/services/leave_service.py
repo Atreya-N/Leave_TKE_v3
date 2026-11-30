@@ -1,27 +1,7 @@
 
-from datetime import date
-
 from app.database import db
 from app.models import LeaveRequest
-
-
-def validate_leave_dates(start_date, end_date):
-    """Validate leave dates and return date objects."""
-
-    try:
-        if isinstance(start_date, str):
-            start_date = date.fromisoformat(start_date)
-
-        if isinstance(end_date, str):
-            end_date = date.fromisoformat(end_date)
-
-    except (TypeError, ValueError):
-        raise ValueError("Invalid date format!")
-
-    if end_date < start_date:
-        raise ValueError("End date cannot be before start date!")
-
-    return start_date, end_date
+from app.utils.validators import validate_date_range
 
 
 def create_leave(employee_id, leave_type, start_date, end_date, reason):
@@ -33,7 +13,7 @@ def create_leave(employee_id, leave_type, start_date, end_date, reason):
     if employee_id <= 0:
         raise ValueError("Employee ID must be positive!")
 
-    start_date, end_date = validate_leave_dates(
+    start_date, end_date = validate_date_range(
         start_date,
         end_date
     )
@@ -53,10 +33,14 @@ def create_leave(employee_id, leave_type, start_date, end_date, reason):
 
 
 def get_leave_by_id(leave_id):
+    """Retrieve a leave application by its ID."""
+
     return db.session.get(LeaveRequest, leave_id)
 
 
 def get_employee_leaves(employee_id):
+    """Retrieve all leave applications belonging to an employee."""
+
     return (
         LeaveRequest.query
         .filter_by(employee_id=employee_id)
@@ -66,6 +50,8 @@ def get_employee_leaves(employee_id):
 
 
 def get_leaves_by_employees(employee_ids):
+    """Retrieve leave applications belonging to multiple employees."""
+
     if not employee_ids:
         return []
 
@@ -78,9 +64,13 @@ def get_leaves_by_employees(employee_ids):
 
 
 def get_all_leaves():
-    return LeaveRequest.query.order_by(
-        LeaveRequest.id.desc()
-    ).all()
+    """Retrieve all leave applications."""
+
+    return (
+        LeaveRequest.query
+        .order_by(LeaveRequest.id.desc())
+        .all()
+    )
 
 
 def update_employee_leave(
@@ -104,7 +94,7 @@ def update_employee_leave(
     if not all([leave_type, start_date, end_date, reason]):
         raise ValueError("All fields are required!")
 
-    start_date, end_date = validate_leave_dates(
+    start_date, end_date = validate_date_range(
         start_date,
         end_date
     )

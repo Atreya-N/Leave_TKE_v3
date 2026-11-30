@@ -11,4 +11,4 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Application debugging
-    DEBUG = os.environ.get("FLASK_DEBUG") == "1"x
+    DEBUG = os.environ.get("FLASK_DEBUG") == "1"
