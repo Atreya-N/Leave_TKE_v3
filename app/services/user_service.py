@@ -1,12 +1,8 @@
 
 from werkzeug.security import generate_password_hash
 
+from app.database import db
 from app.models import User
-from app.repositories.user_repository import (
-    get_user_by_username,
-    get_user_by_id,
-    add_user
-)
 
 
 ALLOWED_ROLES = [
@@ -17,32 +13,40 @@ ALLOWED_ROLES = [
 ]
 
 
+def get_user_by_username(username):
+    return User.query.filter_by(username=username).first()
+
+
+def get_user_by_id(user_id):
+    return db.session.get(User, user_id)
+
+
+def get_all_users():
+    return User.query.order_by(User.id.desc()).all()
+
+
+def get_users_by_manager(manager_id):
+    return User.query.filter_by(manager_id=manager_id).all()
+
+
+def get_all_managers():
+    return User.query.filter_by(role="manager").all()
+
+
 def create_user(username, password, role, manager_id=None):
-    """
-    Validate and create a new user.
+    """Validate and create a new user."""
 
-    Raises:
-        ValueError: If the supplied user information is invalid.
+    username = username.strip() if username else ""
 
-    Returns:
-        The newly created User object.
-    """
-
-    # Validate required fields
     if not username or not password or not role:
         raise ValueError("All required fields must be filled!")
 
-    # Validate role
     if role not in ALLOWED_ROLES:
         raise ValueError("Invalid user role selected!")
 
-    # Check duplicate username
-    existing_user = get_user_by_username(username)
-
-    if existing_user:
+    if get_user_by_username(username):
         raise ValueError("This username already exists!")
 
-    # Validate manager assignment
     assigned_manager = None
 
     if role == "employee" and manager_id:
@@ -57,10 +61,8 @@ def create_user(username, password, role, manager_id=None):
         if assigned_manager is None or assigned_manager.role != "manager":
             raise ValueError("Selected manager does not exist!")
 
-    # Hash password
     hashed_password = generate_password_hash(password)
 
-    # Create user object
     new_user = User(
         username=username,
         password_hash=hashed_password,
@@ -68,7 +70,7 @@ def create_user(username, password, role, manager_id=None):
         manager_id=assigned_manager.id if assigned_manager else None
     )
 
-    # Save user
-    add_user(new_user)
+    db.session.add(new_user)
+    db.session.commit()
 
     return new_user

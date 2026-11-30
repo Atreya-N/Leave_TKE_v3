@@ -1,7 +1,6 @@
 from werkzeug.security import check_password_hash
 
-from app.repositories.user_repository import get_user_by_username
-
+from app.services.user_service import get_user_by_username
 
 def authenticate_user(username, password):
     """
