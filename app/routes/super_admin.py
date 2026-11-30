@@ -32,7 +32,7 @@ def dashboard():
     managers = get_all_managers()
 
     return render_template(
-        "super_admin_dashboard.html",
+        "super_admin/super_admin_dashboard.html",
         users=users,
         leaves=leaves,
         managers=managers

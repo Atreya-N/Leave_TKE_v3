@@ -114,7 +114,7 @@ def edit_leave(leave_id):
         return redirect(url_for("manager.dashboard"))
 
     return render_template(
-        "edit_leave.html",
+        "employee/edit_leave.html",
         leave=leave
     )
 

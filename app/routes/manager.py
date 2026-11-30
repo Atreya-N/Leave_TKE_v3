@@ -27,7 +27,7 @@ def dashboard():
     team_leaves = get_leaves_by_employees(employee_ids)
 
     return render_template(
-        "manager_dashboard.html",
+        "manager/manager_dashboard.html",
         leaves=team_leaves,
         employees=employees
     )
