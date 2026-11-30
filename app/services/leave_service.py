@@ -1,4 +1,3 @@
-
 from app.database import db
 from app.models import LeaveRequest
 from app.utils.validators import validate_date_range

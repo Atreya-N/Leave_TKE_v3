@@ -1,3 +1,4 @@
+
 import os
 
 from flask import Flask
@@ -23,10 +24,24 @@ def create_app(config_class=Config):
     # Initialize SQLAlchemy
     db.init_app(app)
 
-    # Import models so SQLAlchemy knows about all database tables
+    # Register database models
     from app.models import User, LeaveRequest
 
-    # Create missing database tables
+    # Import route Blueprints
+    from app.routes.auth import auth_bp
+    from app.routes.employee import employee_bp
+    from app.routes.manager import manager_bp
+    from app.routes.admin import admin_bp
+    from app.routes.super_admin import super_admin_bp
+
+    # Register Blueprints
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(employee_bp)
+    app.register_blueprint(manager_bp)
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(super_admin_bp)
+
+    # Initialize database tables
     with app.app_context():
         db.create_all()
 
