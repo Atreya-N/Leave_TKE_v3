@@ -1,4 +1,3 @@
-
 from flask import Blueprint, render_template, session
 
 from app.utils.decorators import login_required, role_required

@@ -33,7 +33,7 @@ def dashboard():
     leaves = get_employee_leaves(employee_id)
 
     return render_template(
-        "dashboard.html",
+        "employee/dashboard.html",
         leaves=leaves
     )
 
@@ -69,7 +69,7 @@ def apply_leave():
 
         return redirect(url_for("employee.dashboard"))
 
-    return render_template("apply_leave.html")
+    return render_template("employee/apply_leave.html")
 
 
 @employee_bp.route("/edit/<int:leave_id>", methods=["GET", "POST"])
