@@ -53,7 +53,9 @@
 
                     <div class="sidebar-user-info">
                         <strong>{{ session.get("username", "Super Admin") }}</strong>
-                        <span>Super Administrator</span>
+                        <span>
+                            {{ "Super Administrator" if session.get("role") == "super_admin" else "Administrator" }}
+                        </span>
                     </div>
                 </div>
 
@@ -73,7 +75,9 @@
                 <div class="navbar-title">Administration Portal</div>
 
                 <div class="navbar-right">
-                    <span class="admin-badge">SUPER ADMIN</span>
+                    <span class="admin-badge">
+                        {{ "SUPER ADMIN" if session.get("role") == "super_admin" else "ADMIN" }}
+                    </span>               
                 </div>
             </header>
 
@@ -186,7 +190,10 @@
                                         <option value="employee">Employee</option>
                                         <option value="manager">Manager</option>
                                         <option value="admin">Admin</option>
-                                        <option value="super_admin">Super Admin</option>
+
+                                        {% if session.get("role") == "super_admin" %}
+                                            <option value="super_admin">Super Admin</option>
+                                        {% endif %}
 
                                     </select>
                                 </div>
