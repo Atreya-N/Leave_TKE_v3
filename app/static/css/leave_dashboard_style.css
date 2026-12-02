@@ -1,688 +1,475 @@
-/* ==========================================
-   LEAVE DASHBOARD PAGE
-========================================== */
+/* =========================================
+   GLOBAL
+========================================= */
 
-
-/* ==========================================
-   RESET AND PAGE LAYOUT
-========================================== */
-
-.dashboard-body {
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.dashboard-body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6fa;
+    color: #26344a;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   LAYOUT
+========================================= */
+
+.dashboard-layout {
     min-height: 100vh;
+}
 
+.main-content {
+    margin-left: 255px;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #243b64;
+    color: white;
     display: flex;
     flex-direction: column;
-
-    background-color: #f4f7fb;
-    font-family: Arial, Helvetica, sans-serif;
-
-    box-sizing: border-box;
-}
-
-.dashboard-body *,
-.dashboard-body *::before,
-.dashboard-body *::after {
-    box-sizing: border-box;
-}
-
-
-/* ==========================================
-   TOP NAVIGATION BAR
-========================================== */
-
-.dashboard-navbar {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-
-    width: 100%;
-    min-height: 72px;
-    flex-shrink: 0;
-
-    padding: 0 40px;
-    margin: 0;
-
-    background-color: #142b49;
-    color: #ffffff;
-
-    position: relative;
-    z-index: 10;
-}
-
-
-/* LOGO CONTAINER */
-
-.dashboard-navbar-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-
-/* LOGO ICON */
-
-.dashboard-navbar-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 36px;
-    height: 36px;
-
-    background-color: #ffffff;
-    color: #142b49;
-
-    border-radius: 9px;
-    font-size: 19px;
-    font-weight: 800;
-}
-
-
-/* CENTRED PORTAL TITLE */
-
-.navbar-title {
-    position: absolute;
-
-    left: 50%;
-    transform: translateX(-50%);
-
-    color: #ffffff;
-    font-size: 17px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-
-/* RIGHT NAVBAR SECTION */
-
-.navbar-actions {
-    margin-left: auto;
-
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    position: relative;
-    z-index: 20;
-}
-
-
-/* ==========================================
-   USER ICON AND DROPDOWN
-========================================== */
-
-.user-dropdown {
-    position: relative;
-}
-
-
-/* USER ICON */
-
-.user-icon {
-    width: 38px;
-    height: 38px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background-color: #263f60;
-    color: #ffffff;
-
-    cursor: pointer;
-    list-style: none;
-
-    transition: background-color 0.2s ease;
-}
-
-
-/* REMOVE DEFAULT DROPDOWN MARKER */
-
-.user-icon::-webkit-details-marker {
-    display: none;
-}
-
-
-/* USER ICON HOVER */
-
-.user-icon:hover {
-    background-color: #38577e;
-}
-
-
-/* USER ID DROPDOWN */
-
-.user-dropdown-content {
-    position: absolute;
-
-    top: 48px;
-    right: 0;
-
-    width: 170px;
-    padding: 14px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-
-    background-color: #ffffff;
-    color: #142b49;
-
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-
+    padding: 25px 16px;
     z-index: 100;
 }
 
-
-/* DROPDOWN LABEL */
-
-.user-dropdown-content span {
-    font-size: 12px;
-    color: #718096;
-}
-
-
-/* DROPDOWN EMPLOYEE ID */
-
-.user-dropdown-content strong {
-    font-size: 15px;
-    color: #142b49;
-}
-
-
-/* ==========================================
-   LOGOUT BUTTON
-========================================== */
-
-.logout-btn {
-    display: inline-block;
-
-    padding: 9px 17px;
-
-    background-color: #dc3545;
-    color: #ffffff;
-
-    border-radius: 6px;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    text-decoration: none;
-    white-space: nowrap;
-
-    transition: background-color 0.2s ease;
-}
-
-
-/* LOGOUT HOVER */
-
-.logout-btn:hover {
-    background-color: #b52a37;
-    color: #ffffff;
-}
-
-
-/* ==========================================
-   MAIN CONTENT
-========================================== */
-
-.dashboard-page {
-    width: 100%;
-    max-width: 1200px;
-
-    margin: 0 auto;
-    padding: 50px 24px 80px;
-
-    flex: 1;
-}
-
-
-/* ==========================================
-   WELCOME SECTION
-========================================== */
-
-.dashboard-welcome {
-    margin-bottom: 32px;
-}
-
-.dashboard-welcome h1 {
-    margin: 0 0 10px;
-
-    font-size: 34px;
-    font-weight: 800;
-
-    color: #142b49;
-}
-
-.dashboard-welcome p {
-    margin: 0;
-
-    font-size: 14px;
-    line-height: 1.7;
-
-    color: #64748b;
-}
-
-
-/* ==========================================
-   DASHBOARD CARD
-========================================== */
-
-.dashboard-card {
-    width: 100%;
-
-    background-color: #ffffff;
-
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-
-    overflow: hidden;
-
-    box-shadow: 0 8px 30px rgba(20, 43, 73, 0.05);
-}
-
-
-/* CARD HEADER */
-
-.dashboard-card-header {
+.sidebar-logo {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-
-    gap: 20px;
-
-    padding: 28px 30px;
-
-    border-bottom: 1px solid #e2e8f0;
+    gap: 12px;
+    padding: 0 10px 35px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
 }
 
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: white;
+    color: #243b64;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+}
 
-/* CARD HEADING */
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
 
-.dashboard-card-header h2 {
-    margin: 0 0 6px;
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 8px;
+    color: #dce5f3;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
 
-    color: #142b49;
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #dce6f5;
+    color: #243b64;
+}
+
+.sidebar-icon {
+    width: 20px;
+    text-align: center;
     font-size: 19px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px 18px;
+}
+
+.sidebar-user-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #dce6f5;
+    color: #243b64;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: 700;
 }
 
+.sidebar-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
 
-/* CARD DESCRIPTION */
-
-.dashboard-card-header p {
-    margin: 0;
-
-    color: #64748b;
+.sidebar-user-info strong {
     font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-user-info span {
+    font-size: 11px;
+    color: #b9c8dc;
+}
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    color: #dce5f3;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.sidebar-logout:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 
-/* ==========================================
-   APPLY BUTTON
-========================================== */
+/* =========================================
+   TOP NAVBAR
+========================================= */
 
-.dashboard-apply-btn {
-    display: inline-block;
+.top-navbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid #e7ebf1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
 
-    padding: 12px 20px;
-    border-radius: 9px;
+.navbar-title {
+    font-size: 17px;
+    font-weight: 650;
+    color: #26344a;
+}
 
-    background-color: #142b49;
-    color: #ffffff;
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
-    text-decoration: none;
-    text-align: center;
+.employee-badge {
+    background: #e8eef8;
+    color: #294c7c;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 650;
+}
 
+
+/* =========================================
+   DASHBOARD CONTENT
+========================================= */
+
+.dashboard-container {
+    padding: 32px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.dashboard-section {
+    margin-bottom: 35px;
+    scroll-margin-top: 95px;
+}
+
+.welcome-section {
+    margin-bottom: 27px;
+}
+
+.welcome-section h1 {
+    font-size: 25px;
+    color: #243b64;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    color: #7a8799;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e7ebf1;
+    border-radius: 11px;
+    padding: 22px;
+    box-shadow: 0 2px 7px rgba(25, 45, 75, 0.025);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #7a8799;
+    margin-bottom: 13px;
+}
+
+.stat-value {
+    font-size: 29px;
+    font-weight: 700;
+    color: #243b64;
+    margin-bottom: 7px;
+}
+
+.stat-description {
+    font-size: 11px;
+    color: #9aa5b4;
+}
+
+
+/* =========================================
+   CARDS AND SECTION HEADINGS
+========================================= */
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #e7ebf1;
+    border-radius: 11px;
+    padding: 25px;
+    box-shadow: 0 2px 7px rgba(25, 45, 75, 0.025);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    color: #243b64;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #8a96a6;
+}
+
+.view-all-link {
+    color: #315c91;
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
+}
 
-    transition: background-color 0.2s ease,
-        transform 0.2s ease;
+.view-all-link:hover {
+    text-decoration: underline;
+}
+
+.apply-btn {
+    background: #243b64;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.apply-btn:hover {
+    background: #345582;
 }
 
 
-/* APPLY BUTTON HOVER */
+/* =========================================
+   TABLES
+========================================= */
 
-.dashboard-apply-btn:hover {
-    background-color: #23476f;
-    color: #ffffff;
-
-    transform: translateY(-2px);
-}
-
-
-/* ==========================================
-   DASHBOARD TABLE
-========================================== */
-
-.dashboard-table-wrapper {
+.table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
 
-
 .dashboard-table {
     width: 100%;
-
     border-collapse: collapse;
-    text-align: left;
-
-    font-size: 13px;
+    min-width: 850px;
 }
-
-
-/* TABLE HEADER BACKGROUND */
-
-.dashboard-table thead {
-    background-color: #f8fafc;
-}
-
-
-/* TABLE HEADINGS */
 
 .dashboard-table th {
-    padding: 18px 20px;
-
-    color: #64748b;
-
+    background: #f7f9fc;
+    color: #64738a;
     font-size: 12px;
-    font-weight: 700;
-
+    font-weight: 650;
+    text-align: left;
+    padding: 14px 13px;
+    border-bottom: 1px solid #e7ebf1;
     white-space: nowrap;
-
-    border-bottom: 1px solid #e2e8f0;
 }
-
-
-/* TABLE DATA */
 
 .dashboard-table td {
-    padding: 20px;
-
-    color: #334155;
+    padding: 15px 13px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 13px;
+    color: #45536a;
     vertical-align: middle;
-
-    border-bottom: 1px solid #f1f5f9;
 }
-
-
-/* TABLE ROW HOVER */
 
 .dashboard-table tbody tr:hover {
-    background-color: #f8fafc;
+    background: #fafbfd;
 }
-
-
-/* LAST ROW BORDER */
 
 .dashboard-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-
-/* REQUEST ID */
-
-.dashboard-table .request-id {
-    color: #2563eb;
-    font-weight: 700;
+.request-id {
+    color: #315c91 !important;
+    font-weight: 650;
+    white-space: nowrap;
 }
 
-
-/* REASON */
-
-.dashboard-table .reason-cell {
-    min-width: 160px;
-    max-width: 260px;
-
-    overflow-wrap: anywhere;
-    line-height: 1.6;
-}
-
-
-/* ==========================================
-   MANAGER REMARKS
-========================================== */
-
-.dashboard-table .remarks-cell {
-    min-width: 180px;
-    max-width: 250px;
-
-    color: #334155;
-    font-size: 13px;
-    line-height: 1.6;
-
-    white-space: normal;
+.reason-cell {
+    min-width: 150px;
+    max-width: 230px;
     overflow-wrap: anywhere;
 }
 
-
-/* WHEN NO REMARKS ARE AVAILABLE */
+.remarks-cell {
+    min-width: 150px;
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
 
 .no-remarks {
-    color: #94a3b8;
+    color: #a0a9b6;
     font-style: italic;
     font-size: 12px;
 }
 
+.dashboard-empty {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #929dad !important;
+}
 
-/* ==========================================
+
+/* =========================================
    STATUS BADGES
-========================================== */
+========================================= */
 
-.dashboard-status {
+.status-badge {
     display: inline-block;
-
-    padding: 7px 13px;
+    padding: 6px 11px;
     border-radius: 20px;
-
     font-size: 11px;
-    font-weight: 700;
-
+    font-weight: 650;
     white-space: nowrap;
 }
 
+.status-pending {
+    background: #fff4dc;
+    color: #a66b00;
+}
 
-/* PENDING */
+.status-approved {
+    background: #e4f5eb;
+    color: #24804c;
+}
 
-.dashboard-status.status-pending {
-    background-color: #fff7ed;
-    color: #c2410c;
+.status-rejected {
+    background: #fde9e9;
+    color: #bd4141;
 }
 
 
-/* APPROVED */
-
-.dashboard-status.status-approved {
-    background-color: #dcfce7;
-    color: #15803d;
-}
-
-
-/* REJECTED */
-
-.dashboard-status.status-rejected {
-    background-color: #fee2e2;
-    color: #b91c1c;
-}
-
-
-/* ==========================================
-   EMPTY DASHBOARD
-========================================== */
-
-.dashboard-table .dashboard-empty {
-    padding: 50px 20px;
-
-    text-align: center;
-
-    color: #94a3b8;
-    font-size: 14px;
-}
-
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-.dashboard-footer {
-    width: 100%;
-
-    padding: 22px 20px;
-
-    background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
-
-    text-align: center;
-}
-
-
-.dashboard-footer p {
-    margin: 0;
-
-    color: #94a3b8;
-    font-size: 12px;
-}
-
-
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
-
-@media (max-width: 768px) {
-
-    .dashboard-navbar {
-        min-height: 64px;
-        padding: 0 20px;
-    }
-
-    .dashboard-navbar-logo {
-        font-size: 18px;
-    }
-
-    .dashboard-navbar-icon {
-        width: 32px;
-        height: 32px;
-
-        font-size: 17px;
-    }
-
-    .dashboard-page {
-        padding: 35px 16px 60px;
-    }
-
-    .dashboard-welcome h1 {
-        font-size: 28px;
-    }
-
-    .dashboard-card-header {
-        flex-direction: column;
-        align-items: flex-start;
-
-        padding: 22px;
-    }
-
-    .dashboard-apply-btn {
-        width: 100%;
-    }
-
-    .dashboard-table {
-        min-width: 1050px;
-    }
-
-}
-
-
-@media (max-width: 600px) {
-
-    .navbar-title {
-        display: none;
-    }
-
-    .navbar-actions {
-        gap: 8px;
-    }
-
-    .logout-btn {
-        padding: 8px 12px;
-        font-size: 12px;
-    }
-
-}
-
-
-@media (max-width: 400px) {
-
-    .dashboard-navbar {
-        padding: 0 14px;
-    }
-
-    .dashboard-navbar-logo {
-        gap: 8px;
-        font-size: 16px;
-    }
-
-    .dashboard-welcome h1 {
-        font-size: 25px;
-    }
-
-}
-
-
-/* ==========================================
-   EDIT ACTION BUTTON
-========================================== */
+/* =========================================
+   ACTION BUTTONS
+========================================= */
 
 .action-cell {
-    text-align: center;
-    vertical-align: middle;
-
     white-space: nowrap;
 }
 
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
 
-.edit-btn {
+.edit-btn,
+.delete-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    width: 34px;
-    height: 34px;
-
-    color: #3478c8;
-    background-color: #edf4fc;
-
-    border-radius: 6px;
-    text-decoration: none;
-
-    transition: all 0.2s ease;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
+.edit-btn {
+    background: #eaf1fb;
+    color: #315c91;
+    border: 1px solid #d9e5f5;
+}
 
 .edit-btn:hover {
-    background-color: #3478c8;
-    color: #ffffff;
-
-    transform: scale(1.08);
+    background: #dce8f8;
 }
-
-/* ==========================================
-   DELETE ACTION BUTTON
-========================================== */
 
 .delete-form {
     display: inline-flex;
@@ -690,108 +477,148 @@
 }
 
 .delete-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 34px;
-    height: 34px;
-
-    border: none;
-    border-radius: 6px;
-
-    color: #dc3545;
-    background-color: #fcebed;
-
-    cursor: pointer;
-
-    transition: all 0.2s ease;
+    background: #fff0f0;
+    color: #c54a4a;
+    border: 1px solid #f5dada;
 }
 
 .delete-btn:hover {
-    background-color: #dc3545;
-    color: #ffffff;
-
-    transform: scale(1.08);
+    background: #fce0e0;
 }
 
-/* No action available */
 .action-unavailable {
-    color: #94a3b8;
+    color: #aab3c0;
     font-size: 16px;
 }
 
-/* ==========================================
-   TABLE ALIGNMENT FIX
-========================================== */
 
-/* Keep the table columns evenly distributed */
-.dashboard-table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
+/* =========================================
+   FLASH MESSAGES
+========================================= */
+
+.flash-message {
+    padding: 13px 17px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 13px;
 }
 
-/* Align all headings and data */
-.dashboard-table th,
-.dashboard-table td {
+.flash-message.success {
+    background: #e8f6ed;
+    color: #247343;
+    border: 1px solid #ccebd6;
+}
+
+.flash-message.danger,
+.flash-message.error {
+    background: #fdecec;
+    color: #b33c3c;
+    border: 1px solid #f4d0d0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.dashboard-footer {
     text-align: center;
-    vertical-align: middle;
-    padding: 16px 10px;
+    padding: 25px 10px 10px;
+    color: #9aa5b4;
+    font-size: 11px;
 }
 
-/* Set consistent column widths */
-.dashboard-table th:nth-child(1),
-.dashboard-table td:nth-child(1) {
-    width: 10%;
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-container {
+        padding: 25px;
+    }
+
 }
 
-.dashboard-table th:nth-child(2),
-.dashboard-table td:nth-child(2) {
-    width: 13%;
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 22px 10px;
+    }
+
+    .sidebar-logo {
+        justify-content: center;
+        padding: 0 0 35px;
+    }
+
+    .sidebar-logo .sidebar-label,
+    .sidebar-link .sidebar-label,
+    .sidebar-user-info,
+    .sidebar-logout .sidebar-label {
+        display: none;
+    }
+
+    .sidebar-link,
+    .sidebar-logout {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .sidebar-icon {
+        font-size: 20px;
+    }
+
+    .sidebar-user {
+        justify-content: center;
+        padding: 0 0 18px;
+    }
+
+    .main-content {
+        margin-left: 75px;
+    }
+
+    .top-navbar {
+        padding: 0 20px;
+    }
+
+    .dashboard-container {
+        padding: 22px 18px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
 }
 
-.dashboard-table th:nth-child(3),
-.dashboard-table td:nth-child(3),
-.dashboard-table th:nth-child(4),
-.dashboard-table td:nth-child(4) {
-    width: 11%;
-}
+@media (max-width: 480px) {
 
-.dashboard-table th:nth-child(5),
-.dashboard-table td:nth-child(5) {
-    width: 16%;
-}
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
 
-.dashboard-table th:nth-child(6),
-.dashboard-table td:nth-child(6) {
-    width: 10%;
-}
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-.dashboard-table th:nth-child(7),
-.dashboard-table td:nth-child(7) {
-    width: 19%;
-}
+    .welcome-section h1 {
+        font-size: 21px;
+    }
 
-.dashboard-table th:nth-child(8),
-.dashboard-table td:nth-child(8) {
-    width: 10%;
-}
+    .top-navbar {
+        height: 62px;
+    }
 
-/* Center edit and delete buttons */
-.dashboard-table .action-cell {
-    text-align: center;
-    white-space: nowrap;
-}
+    .dashboard-container {
+        padding: 18px 12px;
+    }
 
-.dashboard-table .action-cell .edit-btn,
-.dashboard-table .action-cell .delete-form {
-    vertical-align: middle;
-}
-
-/* Keep long text readable */
-.dashboard-table .reason-cell,
-.dashboard-table .remarks-cell {
-    overflow-wrap: anywhere;
-    line-height: 1.5;
 }
