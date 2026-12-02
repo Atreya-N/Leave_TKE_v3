@@ -12,3 +12,6 @@ venv/
 # Local database (contains real user data and password hashes)
 instance/
 
+#Docker compose YAML file
+compose.yml
+
