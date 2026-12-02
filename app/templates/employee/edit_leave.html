@@ -61,6 +61,9 @@
 
             <form action="{{ url_for('employee.edit_leave', leave_id=leave.id) }}" method="POST" class="edit-form">
 
+                <!-- CSRF Protection -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
                 <!-- LEAVE TYPE -->
                 <div class="edit-field">
 

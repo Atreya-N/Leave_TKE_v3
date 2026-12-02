@@ -2,6 +2,7 @@
 import os
 
 from flask import Flask
+from flask_wtf.csrf import CSRFProtect
 
 from config import Config
 from app.database import db
@@ -17,6 +18,10 @@ def create_app(config_class=Config):
 
     # Load application configuration
     app.config.from_object(config_class)
+
+    # Initialize CSRF protection
+    csrf = CSRFProtect()
+    csrf.init_app(app)
 
     # Ensure the instance directory exists
     os.makedirs(app.instance_path, exist_ok=True)

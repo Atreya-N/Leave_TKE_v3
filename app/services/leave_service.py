@@ -1,5 +1,5 @@
 from app.database import db
-from app.models import LeaveRequest
+from app.models import LeaveRequest, User
 from app.utils.validators import validate_date_range
 
 
@@ -107,6 +107,33 @@ def update_employee_leave(
 
     return leave
 
+def decide_team_leave(leave_id, manager_id, status, manager_remarks):
+    """Approve or reject a pending leave application belonging
+    to an employee assigned to this manager.
+    """
+
+    leave = get_leave_by_id(leave_id)
+
+    if leave is None:
+        raise ValueError("Leave application not found!")
+
+    if status not in ["Approved", "Rejected"]:
+        raise ValueError("Invalid leave status!")
+
+    if leave.status != "Pending":
+        raise ValueError("Only pending leave applications can be processed!")
+
+    employee = db.session.get(User, leave.employee_id)
+
+    if employee is None or employee.manager_id != manager_id:
+        raise ValueError("You are not authorized to process this leave application!")
+
+    leave.status = status
+    leave.manager_remarks = (manager_remarks or "").strip()
+
+    db.session.commit()
+
+    return leave
 
 def delete_employee_leave(leave_id, employee_id):
     """Delete an employee's own pending leave application."""

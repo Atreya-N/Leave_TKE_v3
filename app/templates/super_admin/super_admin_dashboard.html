@@ -162,6 +162,8 @@
                         </p>
 
                         <form action="{{ url_for('super_admin.create_user_route') }}" method="POST">
+                            <!-- CSRF Protection -->
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <div class="form-grid">
 
                                 <div class="form-group">

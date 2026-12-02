@@ -82,6 +82,8 @@
             <!-- LEAVE APPLICATION FORM -->
             <form action="{{ url_for('employee.apply_leave') }}" method="POST" class="apply-form">
 
+                <!-- CSRF Protection -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <!-- LEAVE TYPE -->
                 <div class="apply-field">

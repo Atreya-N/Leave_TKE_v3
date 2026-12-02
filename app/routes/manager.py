@@ -15,7 +15,7 @@ manager_bp = Blueprint("manager", __name__)
 def dashboard():
     """Display the manager's assigned employees and their leave requests."""
 
-    manager_id = session["user_id"]
+    manager_id = session["user_id"] 
 
     # Retrieve employees assigned to this manager
     employees = get_users_by_manager(manager_id)

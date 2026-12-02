@@ -14,3 +14,9 @@ class User(db.Model):
         db.ForeignKey("Users.id"),
         nullable=True
     )
+
+    # Relationship with LeaveRequest
+    leave_requests = db.relationship(
+        "LeaveRequest",
+        back_populates="employee"
+    )
