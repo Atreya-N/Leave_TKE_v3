@@ -15,3 +15,7 @@ instance/
 #Docker compose YAML file
 compose.yml
 
+#Docker image files
+*.tar
+*.tar.gz
+
