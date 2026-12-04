@@ -1,774 +1,594 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manager Portal | LeaveFlow</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/manager_dashboard_style.css') }}">
-</head>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/manager_dashboard_style.css') }}"
+    />
+  </head>
 
-<body>
-
+  <body>
     <div class="dashboard-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">L</div>
+          <span>LEAVEFLOW</span>
+        </div>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+        <div class="sidebar-label">MAIN MENU</div>
 
-            <div class="sidebar-logo">
-                <div class="sidebar-logo-icon">L</div>
-                <span>LEAVEFLOW</span>
+        <nav class="sidebar-menu">
+          <button
+            type="button"
+            class="sidebar-link active"
+            data-view="dashboard-view"
+          >
+            <span class="sidebar-icon">▦</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-view="team-view">
+            <span class="sidebar-icon">♙</span>
+            <span>Team Leaves</span>
+          </button>
+        </nav>
+
+        <!-- SIDEBAR USER -->
+        <div class="sidebar-bottom">
+          <div class="sidebar-user">
+            <div class="sidebar-user-avatar">
+              {{ session.get("username", "M")[:1]|upper }}
             </div>
 
-            <div class="sidebar-label">MAIN MENU</div>
-
-            <nav class="sidebar-menu">
-
-                <button type="button" class="sidebar-link active" data-view="dashboard-view">
-                    <span class="sidebar-icon">▦</span>
-                    <span>Dashboard</span>
-                </button>
-
-                <button type="button" class="sidebar-link" data-view="team-view">
-                    <span class="sidebar-icon">♙</span>
-                    <span>Team Leaves</span>
-                </button>
-
-            </nav>
-
-            <!-- SIDEBAR USER -->
-            <div class="sidebar-bottom">
-
-                <div class="sidebar-user">
-
-                    <div class="sidebar-user-avatar">
-                        {{ session.get("username", "M")[:1]|upper }}
-                    </div>
-
-                    <div class="sidebar-user-info">
-                        <strong>{{ session.get("username", "Manager") }}</strong>
-                        <span>Manager</span>
-                    </div>
-
-                </div>
-
-                <a href="{{ url_for('auth.logout') }}" class="sidebar-logout">
-                    ↪ &nbsp; Logout
-                </a>
-
+            <div class="sidebar-user-info">
+              <strong>{{ session.get("username", "Manager") }}</strong>
+              <span>Manager</span>
             </div>
+          </div>
 
-        </aside>
+          <a href="{{ url_for('auth.logout') }}" class="sidebar-logout">
+            ↪ &nbsp; Logout
+          </a>
+        </div>
+      </aside>
 
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOP NAVBAR -->
+        <header class="top-navbar">
+          <div class="navbar-title">Manager Portal</div>
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+          <div class="navbar-right">
+            <span class="manager-badge">MANAGER</span>
+          </div>
+        </header>
 
-            <!-- TOP NAVBAR -->
-            <header class="top-navbar">
+        <div class="dashboard-container">
+          <!-- FLASH MESSAGES -->
+          {% with messages = get_flashed_messages(with_categories=true) %} {% if
+          messages %} {% for category, message in messages %}
+          <div class="flash-message {{ category }}">{{ message }}</div>
+          {% endfor %} {% endif %} {% endwith %}
 
-                <div class="navbar-title">
-                    Manager Portal
-                </div>
-
-                <div class="navbar-right">
-                    <span class="manager-badge">MANAGER</span>
-                </div>
-
-            </header>
-
-
-            <div class="dashboard-container">
-
-                <!-- FLASH MESSAGES -->
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                {% for category, message in messages %}
-                <div class="flash-message {{ category }}">
-                    {{ message }}
-                </div>
-                {% endfor %}
-                {% endif %}
-                {% endwith %}
-
-
-                <!-- ==================================
+          <!-- ==================================
                  PERSONAL DASHBOARD
             =================================== -->
 
-                <section class="view-section active" id="dashboard-view">
+          <section class="view-section active" id="dashboard-view">
+            <div class="welcome-section">
+              <h1>Welcome, {{ session.get("username", "Manager") }}!</h1>
 
-                    <div class="welcome-section">
+              <p>
+                View your leave activity and manage your own leave applications.
+              </p>
+            </div>
 
-                        <h1>
-                            Welcome, {{ session.get("username", "Manager") }}!
-                        </h1>
+            <!-- PERSONAL LEAVE OVERVIEW -->
+            <div class="section-heading personal-heading">
+              <div>
+                <h2>My Leave Overview</h2>
+                <p>A summary of your own leave applications.</p>
+              </div>
 
-                        <p>
-                            View your leave activity and manage your own leave applications.
-                        </p>
+              <a
+                href="{{ url_for('employee.apply_leave') }}"
+                class="apply-leave-btn"
+              >
+                ＋ Apply for Leave
+              </a>
+            </div>
 
-                    </div>
+            <!-- PERSONAL STATISTICS -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-label">TOTAL APPLICATIONS</div>
 
+                <div class="stat-card-value">{{ my_leaves|length }}</div>
 
-                    <!-- PERSONAL LEAVE OVERVIEW -->
-                    <div class="section-heading personal-heading">
+                <div class="stat-card-description">
+                  Your submitted applications
+                </div>
+              </div>
 
-                        <div>
-                            <h2>My Leave Overview</h2>
-                            <p>A summary of your own leave applications.</p>
+              <div class="stat-card">
+                <div class="stat-card-label">PENDING</div>
+
+                <div class="stat-card-value">
+                  {{ my_leaves | selectattr("status", "equalto", "Pending") |
+                  list | length }}
+                </div>
+
+                <div class="stat-card-description">Awaiting a decision</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-label">APPROVED</div>
+
+                <div class="stat-card-value">
+                  {{ my_leaves | selectattr("status", "equalto", "Approved") |
+                  list | length }}
+                </div>
+
+                <div class="stat-card-description">Approved applications</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-label">REJECTED</div>
+
+                <div class="stat-card-value">
+                  {{ my_leaves | selectattr("status", "equalto", "Rejected") |
+                  list | length }}
+                </div>
+
+                <div class="stat-card-description">Rejected applications</div>
+              </div>
+            </div>
+
+            <!-- RECENT PERSONAL LEAVE ACTIVITY -->
+            <div class="section-heading">
+              <div>
+                <h2>Recent Leave Activity</h2>
+                <p>Your latest leave applications.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="table-wrapper">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>REQUEST ID</th>
+                      <th>LEAVE TYPE</th>
+                      <th>START DATE</th>
+                      <th>END DATE</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {% for leave in my_leaves[:5] %}
+
+                    <tr>
+                      <td>#{{ leave.id }}</td>
+
+                      <td>{{ leave.leave_type }}</td>
+
+                      <td>{{ leave.start_date.strftime("%d-%m-%Y") }}</td>
+
+                      <td>{{ leave.end_date.strftime("%d-%m-%Y") }}</td>
+
+                      <td>
+                        <span
+                          class="status-badge status-{{ leave.status|lower }}"
+                        >
+                          {{ leave.status|upper }}
+                        </span>
+                      </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                      <td colspan="5" class="empty-table">
+                        You haven't submitted any leave applications yet.
+                      </td>
+                    </tr>
+
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- MY LEAVE APPLICATIONS -->
+            <div class="section-heading applications-heading">
+              <div>
+                <h2>My Leave Applications</h2>
+
+                <p>
+                  View and manage your own leave requests. Edit or delete
+                  pending requests.
+                </p>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="table-wrapper">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>REQUEST ID</th>
+                      <th>LEAVE TYPE</th>
+                      <th>START DATE</th>
+                      <th>END DATE</th>
+                      <th>REASON</th>
+                      <th>STATUS</th>
+                      <th>MANAGER REMARKS</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {% for leave in my_leaves %}
+
+                    <tr>
+                      <td>#{{ leave.id }}</td>
+
+                      <td>{{ leave.leave_type }}</td>
+
+                      <td>{{ leave.start_date.strftime("%d-%m-%Y") }}</td>
+
+                      <td>{{ leave.end_date.strftime("%d-%m-%Y") }}</td>
+
+                      <td class="reason-cell">{{ leave.reason }}</td>
+
+                      <td>
+                        <span
+                          class="status-badge status-{{ leave.status|lower }}"
+                        >
+                          {{ leave.status|upper }}
+                        </span>
+                      </td>
+
+                      <td class="remarks-cell">
+                        {% if leave.manager_remarks %} {{ leave.manager_remarks
+                        }} {% else %}
+
+                        <span class="no-manager"> No remarks yet </span>
+
+                        {% endif %}
+                      </td>
+
+                      <!-- MANAGER SELF-SERVICE ACTIONS -->
+                      <td class="action-cell">
+                        {% if leave.status == "Pending" %}
+
+                        <div class="self-leave-actions">
+                          <a
+                            href="{{ url_for('employee.edit_leave', leave_id=leave.id) }}"
+                            class="edit-btn"
+                          >
+                            Edit
+                          </a>
+
+                          <form
+                            action="{{ url_for('employee.delete_leave_record', leave_id=leave.id) }}"
+                            method="POST"
+                            onsubmit="
+                              return confirm(
+                                'Are you sure you want to delete this leave application?',
+                              );
+                            "
+                          >
+                            <input
+                              type="hidden"
+                              name="csrf_token"
+                              value="{{ csrf_token() }}"
+                            />
+
+                            <button type="submit" class="delete-btn">
+                              Delete
+                            </button>
+                          </form>
                         </div>
 
-                        <a href="{{ url_for('employee.apply_leave') }}" class="apply-leave-btn">
-                            ＋ Apply for Leave
-                        </a>
-
-                    </div>
-
-
-                    <!-- PERSONAL STATISTICS -->
-                    <div class="stats-grid">
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                TOTAL APPLICATIONS
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ my_leaves|length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                Your submitted applications
-                            </div>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                PENDING
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ my_leaves | selectattr("status", "equalto", "Pending") | list | length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                Awaiting a decision
-                            </div>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                APPROVED
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ my_leaves | selectattr("status", "equalto", "Approved") | list | length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                Approved applications
-                            </div>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                REJECTED
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ my_leaves | selectattr("status", "equalto", "Rejected") | list | length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                Rejected applications
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- RECENT PERSONAL LEAVE ACTIVITY -->
-                    <div class="section-heading">
-
-                        <div>
-                            <h2>Recent Leave Activity</h2>
-                            <p>Your latest leave applications.</p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="dashboard-card">
-
-                        <div class="table-wrapper">
-
-                            <table class="dashboard-table">
-
-                                <thead>
-                                    <tr>
-                                        <th>REQUEST ID</th>
-                                        <th>LEAVE TYPE</th>
-                                        <th>START DATE</th>
-                                        <th>END DATE</th>
-                                        <th>STATUS</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-
-                                    {% for leave in my_leaves[:5] %}
-
-                                    <tr>
-
-                                        <td>#{{ leave.id }}</td>
-
-                                        <td>
-                                            {{ leave.leave_type }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.start_date.strftime("%d-%m-%Y") }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.end_date.strftime("%d-%m-%Y") }}
-                                        </td>
-
-                                        <td>
-                                            <span class="status-badge status-{{ leave.status|lower }}">
-                                                {{ leave.status|upper }}
-                                            </span>
-                                        </td>
-
-                                    </tr>
-
-                                    {% else %}
-
-                                    <tr>
-                                        <td colspan="5" class="empty-table">
-                                            You haven't submitted any leave applications yet.
-                                        </td>
-                                    </tr>
-
-                                    {% endfor %}
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- MY LEAVE APPLICATIONS -->
-                    <div class="section-heading applications-heading">
-
-                        <div>
-                            <h2>My Leave Applications</h2>
-
-                            <p>
-                                View and manage your own leave requests.
-                                Edit or delete pending requests.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="dashboard-card">
-
-                        <div class="table-wrapper">
-
-                            <table class="dashboard-table">
-
-                                <thead>
-                                    <tr>
-                                        <th>REQUEST ID</th>
-                                        <th>LEAVE TYPE</th>
-                                        <th>START DATE</th>
-                                        <th>END DATE</th>
-                                        <th>REASON</th>
-                                        <th>STATUS</th>
-                                        <th>MANAGER REMARKS</th>
-                                        <th>ACTIONS</th>
-                                    </tr>
-                                </thead>
-
-
-                                <tbody>
-
-                                    {% for leave in my_leaves %}
-
-                                    <tr>
-
-                                        <td>#{{ leave.id }}</td>
-
-                                        <td>
-                                            {{ leave.leave_type }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.start_date.strftime("%d-%m-%Y") }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.end_date.strftime("%d-%m-%Y") }}
-                                        </td>
-
-                                        <td class="reason-cell">
-                                            {{ leave.reason }}
-                                        </td>
-
-                                        <td>
-                                            <span class="status-badge status-{{ leave.status|lower }}">
-                                                {{ leave.status|upper }}
-                                            </span>
-                                        </td>
-
-                                        <td class="remarks-cell">
-
-                                            {% if leave.manager_remarks %}
-
-                                            {{ leave.manager_remarks }}
-
-                                            {% else %}
-
-                                            <span class="no-manager">
-                                                No remarks yet
-                                            </span>
-
-                                            {% endif %}
-
-                                        </td>
-
-
-                                        <!-- MANAGER SELF-SERVICE ACTIONS -->
-                                        <td class="action-cell">
-
-                                            {% if leave.status == "Pending" %}
-
-                                            <div class="self-leave-actions">
-
-                                                <a href="{{ url_for('employee.edit_leave', leave_id=leave.id) }}"
-                                                    class="edit-btn">
-                                                    Edit
-                                                </a>
-
-
-                                                <form
-                                                    action="{{ url_for('employee.delete_leave_record', leave_id=leave.id) }}"
-                                                    method="POST"
-                                                    onsubmit="return confirm('Are you sure you want to delete this leave application?');">
-
-                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-                                                    <button type="submit" class="delete-btn">
-                                                        Delete
-                                                    </button>
-
-                                                </form>
-
-                                            </div>
-
-                                            {% else %}
-
-                                            <span class="decision-completed">
-                                                Decision completed
-                                            </span>
-
-                                            {% endif %}
-
-                                        </td>
-
-                                    </tr>
-
-                                    {% else %}
-
-                                    <tr>
-                                        <td colspan="8" class="empty-table">
-                                            You haven't submitted any leave applications yet.
-                                        </td>
-                                    </tr>
-
-                                    {% endfor %}
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                <!-- ==================================
+                        {% else %}
+
+                        <span class="decision-completed">
+                          Decision completed
+                        </span>
+
+                        {% endif %}
+                      </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                      <td colspan="8" class="empty-table">
+                        You haven't submitted any leave applications yet.
+                      </td>
+                    </tr>
+
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================
                  TEAM LEAVES
             =================================== -->
 
-                <section class="view-section" id="team-view">
-
-                    <div class="welcome-section">
-
-                        <h1>Team Leaves</h1>
-
-                        <p>
-                            Review your assigned employees and manage their leave applications.
-                        </p>
-
-                    </div>
-
-
-                    <!-- TEAM STATISTICS -->
-                    <div class="stats-grid">
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                ASSIGNED EMPLOYEES
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ employees|length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                Employees reporting to you
-                            </div>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                PENDING REQUESTS
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ leaves | selectattr("status", "equalto", "Pending") | list | length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                Awaiting your decision
-                            </div>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                APPROVED REQUESTS
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ leaves | selectattr("status", "equalto", "Approved") | list | length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                Approved team applications
-                            </div>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <div class="stat-card-label">
-                                TOTAL APPLICATIONS
-                            </div>
-
-                            <div class="stat-card-value">
-                                {{ leaves|length }}
-                            </div>
-
-                            <div class="stat-card-description">
-                                All team leave applications
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- MY EMPLOYEES -->
-                    <div class="section-heading">
-
-                        <div>
-                            <h2>My Employees</h2>
-
-                            <p>
-                                Employees currently assigned to your management.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="dashboard-card">
-
-                        <div class="table-wrapper">
-
-                            <table class="dashboard-table">
-
-                                <thead>
-                                    <tr>
-                                        <th>EMPLOYEE ID</th>
-                                        <th>USERNAME</th>
-                                        <th>ROLE</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-
-                                    {% for employee in employees %}
-
-                                    <tr>
-
-                                        <td>
-                                            #{{ employee.id }}
-                                        </td>
-
-                                        <td>
-                                            {{ employee.username }}
-                                        </td>
-
-                                        <td>
-                                            <span class="role-badge role-employee">
-                                                EMPLOYEE
-                                            </span>
-                                        </td>
-
-                                    </tr>
-
-                                    {% else %}
-
-                                    <tr>
-                                        <td colspan="3" class="empty-table">
-                                            No employees are currently assigned to you.
-                                        </td>
-                                    </tr>
-
-                                    {% endfor %}
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- TEAM LEAVE APPLICATIONS -->
-                    <div class="section-heading applications-heading">
-
-                        <div>
-                            <h2>Team Leave Applications</h2>
-
-                            <p>
-                                Review, approve or reject requests submitted by your assigned employees.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="dashboard-card">
-
-                        <div class="table-wrapper">
-
-                            <table class="dashboard-table team-leave-table">
-
-                                <thead>
-                                    <tr>
-                                        <th>REQUEST ID</th>
-                                        <th>EMPLOYEE</th>
-                                        <th>LEAVE TYPE</th>
-                                        <th>START DATE</th>
-                                        <th>END DATE</th>
-                                        <th>REASON</th>
-                                        <th>STATUS</th>
-                                        <th>MANAGER REMARKS</th>
-                                        <th>ACTIONS</th>
-                                    </tr>
-                                </thead>
-
-
-                                <tbody>
-
-                                    {% for leave in leaves %}
-
-                                    <tr>
-
-                                        <td>
-                                            #{{ leave.id }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.employee.username }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.leave_type }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.start_date.strftime("%d-%m-%Y") }}
-                                        </td>
-
-                                        <td>
-                                            {{ leave.end_date.strftime("%d-%m-%Y") }}
-                                        </td>
-
-                                        <td class="reason-cell">
-                                            {{ leave.reason }}
-                                        </td>
-
-                                        <td>
-                                            <span class="status-badge status-{{ leave.status|lower }}">
-                                                {{ leave.status|upper }}
-                                            </span>
-                                        </td>
-
-                                        <td class="remarks-cell">
-
-                                            {% if leave.manager_remarks %}
-
-                                            {{ leave.manager_remarks }}
-
-                                            {% else %}
-
-                                            <span class="no-manager">
-                                                No remarks yet
-                                            </span>
-
-                                            {% endif %}
-
-                                        </td>
-
-
-                                        <!-- APPROVAL ACTIONS -->
-                                        <td class="action-cell">
-
-                                            {% if leave.status == "Pending" %}
-
-                                            <form action="{{ url_for('manager.approve_leave', leave_id=leave.id) }}"
-                                                method="POST" class="decision-form">
-
-                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-                                                <textarea name="manager_remarks" class="manager-remarks-input" rows="3"
-                                                    placeholder="Enter remarks (optional)..."></textarea>
-
-                                                <button type="submit" class="approve-btn">
-                                                    Approve
-                                                </button>
-
-                                                <button type="submit"
-                                                    formaction="{{ url_for('manager.reject_leave', leave_id=leave.id) }}"
-                                                    class="reject-btn">
-                                                    Reject
-                                                </button>
-
-                                            </form>
-
-                                            {% else %}
-
-                                            <span class="decision-completed">
-                                                Decision completed
-                                            </span>
-
-                                            {% endif %}
-
-                                        </td>
-
-                                    </tr>
-
-                                    {% else %}
-
-                                    <tr>
-                                        <td colspan="9" class="empty-table">
-                                            No team leave applications found.
-                                        </td>
-                                    </tr>
-
-                                    {% endfor %}
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
+          <section class="view-section" id="team-view">
+            <div class="welcome-section">
+              <h1>Team Leaves</h1>
+
+              <p>
+                Review your assigned employees and manage their leave
+                applications.
+              </p>
             </div>
 
+            <!-- TEAM STATISTICS -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-label">ASSIGNED EMPLOYEES</div>
 
-            <!-- FOOTER -->
-            <footer class="dashboard-footer">
-                © 2026 LeaveFlow. All rights reserved.
-            </footer>
+                <div class="stat-card-value">{{ employees|length }}</div>
 
-        </main>
+                <div class="stat-card-description">
+                  Employees reporting to you
+                </div>
+              </div>
 
+              <div class="stat-card">
+                <div class="stat-card-label">PENDING REQUESTS</div>
+
+                <div class="stat-card-value">
+                  {{ leaves | selectattr("status", "equalto", "Pending") | list
+                  | length }}
+                </div>
+
+                <div class="stat-card-description">Awaiting your decision</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-label">APPROVED REQUESTS</div>
+
+                <div class="stat-card-value">
+                  {{ leaves | selectattr("status", "equalto", "Approved") | list
+                  | length }}
+                </div>
+
+                <div class="stat-card-description">
+                  Approved team applications
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-label">TOTAL APPLICATIONS</div>
+
+                <div class="stat-card-value">{{ leaves|length }}</div>
+
+                <div class="stat-card-description">
+                  All team leave applications
+                </div>
+              </div>
+            </div>
+
+            <!-- MY EMPLOYEES -->
+            <div class="section-heading">
+              <div>
+                <h2>My Employees</h2>
+
+                <p>Employees currently assigned to your management.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="table-wrapper">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>EMPLOYEE ID</th>
+                      <th>USERNAME</th>
+                      <th>ROLE</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {% for employee in employees %}
+
+                    <tr>
+                      <td>#{{ employee.id }}</td>
+
+                      <td>{{ employee.username }}</td>
+
+                      <td>
+                        <span class="role-badge role-employee"> EMPLOYEE </span>
+                      </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                      <td colspan="3" class="empty-table">
+                        No employees are currently assigned to you.
+                      </td>
+                    </tr>
+
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TEAM LEAVE APPLICATIONS -->
+            <div class="section-heading applications-heading">
+              <div>
+                <h2>Team Leave Applications</h2>
+
+                <p>
+                  Review, approve or reject requests submitted by your assigned
+                  employees.
+                </p>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="table-wrapper">
+                <table class="dashboard-table team-leave-table">
+                  <thead>
+                    <tr>
+                      <th>REQUEST ID</th>
+                      <th>EMPLOYEE</th>
+                      <th>LEAVE TYPE</th>
+                      <th>START DATE</th>
+                      <th>END DATE</th>
+                      <th>REASON</th>
+                      <th>STATUS</th>
+                      <th>MANAGER REMARKS</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {% for leave in leaves %}
+
+                    <tr>
+                      <td>#{{ leave.id }}</td>
+
+                      <td>{{ leave.employee.username }}</td>
+
+                      <td>{{ leave.leave_type }}</td>
+
+                      <td>{{ leave.start_date.strftime("%d-%m-%Y") }}</td>
+
+                      <td>{{ leave.end_date.strftime("%d-%m-%Y") }}</td>
+
+                      <td class="reason-cell">{{ leave.reason }}</td>
+
+                      <td>
+                        <span
+                          class="status-badge status-{{ leave.status|lower }}"
+                        >
+                          {{ leave.status|upper }}
+                        </span>
+                      </td>
+
+                      <td class="remarks-cell">
+                        {% if leave.manager_remarks %} {{ leave.manager_remarks
+                        }} {% else %}
+
+                        <span class="no-manager"> No remarks yet </span>
+
+                        {% endif %}
+                      </td>
+
+                      <!-- APPROVAL ACTIONS -->
+                      <td class="action-cell">
+                        {% if leave.status == "Pending" %}
+
+                        <form
+                          action="{{ url_for('manager.approve_leave', leave_id=leave.id) }}"
+                          method="POST"
+                          class="decision-form"
+                        >
+                          <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                          />
+
+                          <textarea
+                            name="manager_remarks"
+                            class="manager-remarks-input"
+                            rows="3"
+                            placeholder="Enter remarks (optional)..."
+                          ></textarea>
+
+                          <button type="submit" class="approve-btn">
+                            Approve
+                          </button>
+
+                          <button
+                            type="submit"
+                            formaction="{{ url_for('manager.reject_leave', leave_id=leave.id) }}"
+                            class="reject-btn"
+                          >
+                            Reject
+                          </button>
+                        </form>
+
+                        {% else %}
+
+                        <span class="decision-completed">
+                          Decision completed
+                        </span>
+
+                        {% endif %}
+                      </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                      <td colspan="9" class="empty-table">
+                        No team leave applications found.
+                      </td>
+                    </tr>
+
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+          © 2026 LeaveFlow. All rights reserved.
+        </footer>
+      </main>
     </div>
-
 
     <!-- SIDEBAR VIEW SWITCHING -->
     <script>
+      const navigationButtons = document.querySelectorAll(
+        ".sidebar-link[data-view]",
+      );
+      const viewSections = document.querySelectorAll(".view-section");
 
-        const navigationButtons = document.querySelectorAll(".sidebar-link[data-view]");
-        const viewSections = document.querySelectorAll(".view-section");
+      navigationButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const targetView = button.dataset.view;
 
-        navigationButtons.forEach((button) => {
+          navigationButtons.forEach((item) => {
+            item.classList.remove("active");
+          });
 
-            button.addEventListener("click", () => {
+          viewSections.forEach((section) => {
+            section.classList.remove("active");
+          });
 
-                const targetView = button.dataset.view;
+          button.classList.add("active");
 
-                navigationButtons.forEach((item) => {
-                    item.classList.remove("active");
-                });
+          document.getElementById(targetView).classList.add("active");
 
-                viewSections.forEach((section) => {
-                    section.classList.remove("active");
-                });
-
-                button.classList.add("active");
-
-                document.getElementById(targetView).classList.add("active");
-
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
-
-            });
-
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
         });
-
+      });
     </script>
-
-</body>
-
+  </body>
 </html>

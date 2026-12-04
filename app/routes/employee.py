@@ -17,21 +17,15 @@ from app.services.leave_service import (
     update_employee_leave,
     delete_employee_leave
 )
-
-
 employee_bp = Blueprint("employee", __name__)
-
 
 @employee_bp.route("/dashboard")
 @login_required
 @role_required("employee")
 def dashboard():
     """Display the employee's leave applications."""
-
     employee_id = session["user_id"]
-
     leaves = get_employee_leaves(employee_id)
-
     return render_template(
         "employee/dashboard.html",
         leaves=leaves
@@ -43,7 +37,6 @@ def dashboard():
 @role_required("employee", "manager")
 def apply_leave():
     """Allow employees and managers to apply for leave."""
-
     if request.method == "POST":
 
         employee_id = session["user_id"]
@@ -51,7 +44,6 @@ def apply_leave():
         start_date = request.form.get("start_date")
         end_date = request.form.get("end_date")
         reason = request.form.get("reason")
-
         try:
             create_leave(
                 employee_id,
@@ -60,7 +52,6 @@ def apply_leave():
                 end_date,
                 reason
             )
-
         except ValueError as error:
             return str(error), 400
 
